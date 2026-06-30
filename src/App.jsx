@@ -13,6 +13,7 @@ import "./index.css";
 function App() {
   const [data, setData] = useState();
   const [location, setLocation] = useState("");
+  const [theme, setTheme] = useState("dark");
   const url = `https://api.openweathermap.org/data/2.5/weather?q=${location}&units=metric&appid=0031afd15954e83e8a834937de2c6fd0`;
   const getWeatherIcon = (mainCondition) => {
     switch (mainCondition) {
@@ -40,8 +41,14 @@ function App() {
       setLocation("");
     }
   };
+  const toggleTheme = () => {
+    setTheme((prevTheme) => (prevTheme === "dark" ? "light" : "dark"));
+  };
   return (
-    <div className="app">
+    <div className={`app ${theme}`}>
+      <button className={`theme-toggle ${theme}`} onClick={toggleTheme}>
+        {theme === "dark" ? "Light Mode" : "Dark mode"}
+      </button>
       <div className="search">
         <input
           value={location}
@@ -64,20 +71,20 @@ function App() {
           </div>
 
           <div className="description">
-            <p>{data?.weather[0].main}</p>
+            <p className="bold">{data?.weather[0].main}</p>
           </div>
         </div>
         <div className="bottom">
           <div className="feels">
-            <p>{Math.round(data?.main.feels_like)}°C </p>
+            <p className="bold">{Math.round(data?.main.feels_like)}°C </p>
             <p>Feels Like</p>
           </div>
           <div className="humidity">
-            <p>{data?.main.humidity}%</p>
+            <p className="bold">{data?.main.humidity}%</p>
             <p>Humidity</p>
           </div>
           <div className="wind">
-            <p>{data?.wind.speed}MPH</p>
+            <p className="bold">{data?.wind.speed}MPH</p>
             <p>Wind</p>
           </div>
         </div>
