@@ -58,7 +58,7 @@ h1 {
   font-size: 1.2rem;
   border: 1px 1px solid;
   border-radius: 25px;
-  background-color: rgb(123, 77, 77);
+  background-color: rgb(99, 51, 68);
   border-style: solid;
   border-color: rgb(250, 87, 131);
   color: rgb(250, 87, 131);
@@ -86,7 +86,7 @@ h1 {
   margin: 3rem auto;
   padding: 1.5rem;
   border-radius: 12px;
-  background-color: rgb(123, 77, 77);
+  background-color: rgb(99, 51, 68);
 }
 .bold {
   font-weight: 700;
